@@ -1,0 +1,441 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Open+Sans:wght@400;500;600;700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+html,
+body {
+  font-family: "Poppins", sans-serif !important;
+  letter-spacing: 0.25px;
+}
+
+input,
+button,
+select,
+textarea,
+.MuiTypography-root,
+.MuiPaginationItem-root,
+.MuiChip-root {
+  font-family: "Poppins", sans-serif !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* OrderTable.css */
+.order-table-container {
+  /* font-family: Arial, sans-serif; */
+  font-family: "Poppins", sans-serif !important;
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.order-table th {
+  background-color: #f2f2f2;
+}
+
+.order-table td {
+  border: 1px solid #dddddd;
+}
+
+.order-table .property {
+  font-weight: bold;
+}
+
+.order-table .value {
+  font-style: italic;
+}
+
+.slick-dots li button:before {
+  font-size: 18px !important;
+  content: "?" !important;
+  color: #000000 !important;
+}
+
+.slick-dots li.slick-active button:before {
+  font-size: 18px !important;
+  content: "?" !important;
+  color: #a5c3ff !important;
+}
+
+::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+  background-color: #f5f5f5;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  background-color: #f5f5f5;
+  height: 2px;
+}
+
+
+::-webkit-scrollbar-thumb {
+  border-radius: 1px;
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+  background-color: #0e6490;
+
+}
+
+.Faq-Title {
+  font-family: "Poppins", sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.3rem;
+
+}
+
+.css-8t49rw-MuiStepConnector-line {
+  min-height: "48px" !important;
+}
+
+.faq-container div {
+  padding: 4px 8px;
+  font-family: "Poppins", sans-serif !important;
+  /* font-size: 12px !important; */
+  line-height: 1.3rem;
+  border-radius: 5px;
+}
+
+/* Login BG Styling */
+
+/* Btn style-1 */
+
+.btn-style-1 {
+  background-color: #cd3a45;
+  color: #fff;
+  border: 1px solid #cd3a45;
+  cursor: pointer;
+  font-size: 14px;
+  height: 30px;
+  border-radius: 2px;
+}
+
+.btn-style-1:hover {
+  transition: 0.3s;
+  background-color: #fff;
+  color: #cd3a45;
+  border: 1px solid #cd3a45;
+}
+
+
+.btn-style-1:active {
+  background-color: #cd3a45;
+  color: #fff;
+  border: 1px solid #cd3a45;
+}
+
+/* Btn style-2 */
+
+.btn-style-2 {
+  background-color: #fff;
+  color: #cd3a45;
+  border: 1px solid #cd3a45;
+  cursor: pointer;
+  font-size: 14px;
+  height: 30px;
+}
+
+.btn-style-2:hover {
+  transition: 0.3s;
+  background-color: #cd3a45;
+  color: #fff;
+  border: 1px solid #cd3a45;
+}
+
+.btn-style-2:active {
+  background-color: #fff;
+  color: #cd3a45;
+  border: 1px solid #cd3a45;
+}
+
+
+/* Btn style-3 */
+
+.btn-style-3 {
+  background-color: #16a34a;
+  color: #fff;
+  border: 1px solid #16a34a;
+  cursor: pointer;
+  font-size: 14px;
+  height: 30px;
+  border-radius: 2px;
+}
+
+.btn-style-3:hover {
+  transition: 0.3s;
+  background-color: #fff;
+  color: #16a34a;
+  border: 1px solid #16a34a;
+}
+
+
+.btn-style-3:active {
+  background-color: #16a34a;
+  color: #fff;
+  border: 1px solid #16a34a;
+}
+
+/* Btn style-4 */
+
+.btn-style-4 {
+  background-color: #2f313a;
+  color: #fff;
+  border: 1px solid #2f313a;
+  cursor: pointer;
+  font-size: 14px;
+  height: 28px;
+}
+
+.btn-style-4:hover {
+  transition: 0.3s;
+  background-color: #fff;
+  color: #2f313a;
+  border: 1px solid #2f313a;
+}
+
+
+.btn-style-4:active {
+  background-color: #2f313a;
+  color: #fff;
+  border: 1px solid #2f313a;
+}
+
+
+.nextui-c-jcFxGD-iedUezO-css span {
+  color: #fff !important;
+}
+
+.nextui-c-jcFxGD-iedUezO-css:hover span {
+  color: #000 !important;
+}
+
+.nextui-c-jcFxGD-iedUezO-css:hover svg {
+  color: #000 !important;
+}
+
+.nextui-c-jcFxGD-iiSZeJd-css span {
+  /* color: #fff !important; */
+}
+
+.dashboard-bg {
+  /* background-image: url("../pages/public/login-back.jpg"); */
+  background-size: cover;
+}
+
+.activity-log-data::-webkit-scrollbar {
+  display: none;
+}
+
+.nextui-c-kNgzEX:first-child {
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+}
+
+.nextui-c-kNgzEX:last-child {
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
+}
+
+.nextui-table tbody tr {
+  transition: 0.3s;
+}
+
+.nextui-table tbody tr:nth-child(even) {
+  background-color: rgb(238, 238, 238);
+}
+
+
+.nextui-table tbody tr:hover {
+  background-color: rgb(182, 182, 182);
+  transition: 0.3s;
+}
+
+
+.nextui-c-eKVPvf-enCaKb-noMargin-true .nextui-c-cUthvm:where(.nextui-c-huiNHE):first-of-type {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.nextui-c-eKVPvf-enCaKb-noMargin-true .nextui-c-cUthvm:where(.nextui-c-huiNHE):last-of-type {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.nextui-c-cAbbLF-byVyBS-noMargin-true {
+  border-radius: 0;
+  background-color: #cd3a45;
+}
+
+.nextui-c-cUthvm {
+  background-color: #fff;
+}
+
+
+@media (max-width: 767px) {
+  .nextui-c-cUthvm {
+    background-color: red;
+  }
+
+
+  /* .create-button{
+    height: 40px;
+    width: 120px;
+  } */
+
+}
+
+
+/* CSS styles */
+.custom-button {
+  background-color: black;
+  color: white;
+  padding: 10px 20px;
+  /* Adjust padding for better appearance */
+  border: none;
+  border-radius: 5px;
+  /* Add rounded corners */
+  font-size: 16px;
+  /* Adjust font size */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  /* Smooth transition for background color change */
+}
+
+.custom-button:hover {
+  background-color: #333;
+  /* Darken the background color on hover */
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+.custom-datepicker {
+  position: relative;
+  display: inline-block;
+}
+
+.custom-datepicker input[type="date"] {
+
+
+  padding: 10px;
+  border-radius: 0px;
+  border: 1px solid #e0e0e0;
+  /* background-color: #2388c9; */
+  color: #ffffff;
+  font-size: 14px;
+  padding-left: 16px;
+  outline: none;
+  cursor: pointer;
+  color: #000;
+}
+
+.custom-datepicker input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+
+}
+
+
+.cursor-notallowed {
+  cursor: not-allowed!important;
+  pointer-events: none;
+}
+
+ 
+
+.shadow-style-card {
+  box-shadow: #00000029 0 5px 16px;
+
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #a0a0a0;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #888;
+}
+
+/* .PageNot-Found-Style{
+  position: absolute;
+  top: 20px;
+} */
+
+.loader {
+  /* background-color: blue; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.loader-text {
+  font-size: 24px;
+  color: rgb(0, 0, 0);
+  margin-bottom: 20px;
+  align-self: center;
+}
+
+.loader-bar {
+  width: 110px;
+  height: 8px;
+  border-radius: 5px;
+  background-color: #446d82;
+  animation: loader-bar-animation 1s ease-in-out infinite;
+}
+
+@keyframes loader-bar-animation {
+  0% {
+    /* transform: translateX(-100%) rotate(270deg); */
+    transform: translateX(-100%);
+  }
+
+  50% {
+    /* transform: translateX(100%) rotate(-90deg); */
+    transform: translateX(100%);
+  }
+
+  100% {
+    /* transform: translateX(-100%) rotate(270deg); */
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .txt {
+    color: #363131;
+  }
+
+  .wtxt {
+    background-color: #fff;
+  }
+}

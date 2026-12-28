@@ -1,0 +1,37 @@
+IMAGE: "https://res.cloudinary.com/dqcvssmit/image/upload/v1696405178/Group_79_khaa0j.png"
+LOGO: "https://res.cloudinary.com/dqcvssmit/image/upload/v1696405087/logoa_li8mei.png"
+
+
+{
+  "apiKey": "twkZHFH4)Aqyu1vzXXOT63Uj8vcucapv.feKmsB@lQQgzVATIOPw4qQ==",
+  "accessToken": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImRCeDZZWXdmSjBKOHF5dXBKOHA5eFEiLCJ0eXAiOiJhdCtqd3QifQ.eyJuYmYiOjE2NzM1NDg1MDQsImV4cCI6MTY3MzU1MjEwNCwiaXNzIjoiaHR0cHM6Ly9hdXRoc3J2cy5henVyZXdlYnNpdGVzLm5ldCIsImF1ZCI6ImFwaTEiLCJjbGllbnRfaWQiOiIwMDAwMDUyNjI0Iiwic2NvcGUiOlsiYXBpMSJdfQ.xQGiz0Y2FNCEz2ZjkCBnZPg7kyeQ45DbVCt9VBbWzPs4FXwsYMZP97FPLhmwOIA4c2mfxyBaxAdcIjRP7HU_5TjnSg9t3UTRE_F8lh9Q517muHulo3vi_VC8CmjeJt7DONqCfkkAv6nR7ANV3tYagM42AtcHQtbLZg_6Sm4vSQaswB8VRKJShCwtPTqDYf-iwMxIJ1dktv9x-C3tayrQ0Op8oBivOplfraSfWe1fAB1v3qsTE_EMtQ0-35ZKwBBw9GYDf9usm1rID6fG2lDIos8xYDMgiGxwI7v8ym0PKTrRZhyPukvP1Qr4noe1-Z5eFj-OevV8USTh0Ppf2pvkOA",
+  "userType": "NSA",
+  "userTypeId": 3,
+  "response": "Success",
+  "respId": "RES00001",
+  "name": "JASWIK HEALTHCARE PRIVATE LIMITED ",
+  "email": "care@bookmytest.co.in",
+  "exists": "YES",
+  "verKey": "VER000069",
+  "mobile": "9822615911",
+  "loyaltyDiscount": null,
+  "uId": null,
+  "address": null,
+  "updateMandatory": "",
+  "androidVerKey": "",
+  "iosVerKey": "",
+  "trackingPrivilege": "N",
+  "petCtAccess": "N",
+  "dsaWebLink": null,
+  "assignType": null,
+  "otpAccess": "N",
+  "isPrepaid": "Y",
+  "covidMessage": "Covid positive reports will be shared as per the local municipal corporation guidelines",
+  "internalClient": false,
+  "agreeMentLink": "https://client.thyrocare.cloud/Terms/TermsNew",
+  "isAgreed": 0,
+  "uType": 0,
+  "status": true,
+  "exceptionalPincode": null,
+  "hcLchc": null
+}

@@ -119,7 +119,13 @@ export const SidebarWrapper = () => {
       {collapsed ? <Sidebar.Overlay onClick={setCollapsed} /> : null}
 
       <Sidebar collapsed={collapsed} mini={mini}>
-        <Sidebar.Header>
+        <Sidebar.Header
+          className={
+            mini
+              ? "!flex-col !items-center !justify-center gap-2.5 !px-0 !pb-3"
+              : ""
+          }
+        >
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#3b82f6] to-[#2563eb] flex items-center justify-center flex-shrink-0 shadow-sm">
               <svg
@@ -140,7 +146,7 @@ export const SidebarWrapper = () => {
             type="button"
             onClick={() => setMini((prev) => !prev)}
             title={mini ? "Expand sidebar" : "Collapse sidebar"}
-            className="hidden md:flex items-center justify-center w-7 h-7 rounded-md text-[#8e939e] hover:text-white hover:bg-[#24262c] transition-colors"
+            className="hidden md:flex items-center justify-center w-7 h-7 rounded-md text-[#8e939e] hover:text-white hover:bg-[#24262c] transition-colors flex-shrink-0"
           >
             {mini ? (
               <Bars3Icon className="w-4 h-4" />

@@ -38,6 +38,8 @@ export default function CreateTest() {
   const { auth } = state;
   const [active, setActive] = useState(1);
   const [searchTest, setSearchTest] = useState("");
+  const [selectedTestIds, setSelectedTestIds] = useState([]);
+  const [isBulkDeleting, setIsBulkDeleting] = useState(false);
   const itemsPerPage = 7;
   const [isLoading, setIsLoading] = useState(false);
   const [isUpdateTestLoading, setIsUpdateTestLoading] = useState(false);
@@ -264,6 +266,79 @@ export default function CreateTest() {
   const startIndex = (active - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const totalPages = Math.ceil(filteredTests.length / itemsPerPage);
+  const visibleTests = filteredTests.slice(startIndex, endIndex);
+  const allVisibleSelected =
+    visibleTests.length > 0 &&
+    visibleTests.every((t) => selectedTestIds.includes(t._id));
+
+  const handleToggleTestSelection = (id) => {
+    setSelectedTestIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleToggleSelectAllVisible = () => {
+    const visibleIds = visibleTests.map((t) => t._id);
+    if (allVisibleSelected) {
+      setSelectedTestIds((prev) => prev.filter((id) => !visibleIds.includes(id)));
+    } else {
+      setSelectedTestIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
+    }
+  };
+
+  const handleBulkDeleteTests = async () => {
+    if (selectedTestIds.length === 0) return;
+    if (!auth.user || !auth.user.userId) {
+      errorToast("User session not found");
+      return;
+    }
+
+    const result = await Swal.fire({
+      title: "Are you sure?",
+      text: `You want to delete ${selectedTestIds.length} selected test(s)?`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#dc2626",
+      cancelButtonColor: "#6b7280",
+      confirmButtonText: `Yes, delete ${selectedTestIds.length} test(s)!`,
+    });
+
+    if (!result.isConfirmed) return;
+
+    setIsBulkDeleting(true);
+    try {
+      const response = await axios.post("/api/test/deleteMultipleTests", {
+        ids: selectedTestIds,
+        userId: auth.user.userId,
+        userName: auth.user.userName,
+      });
+
+      if (response?.data?.success) {
+        Swal.fire({
+          title: "Deleted!",
+          text: `${response.data.deletedCount} test(s) have been deleted.`,
+          icon: "success",
+        });
+        setSelectedTestIds([]);
+        fetchTests();
+      } else {
+        Swal.fire({
+          title: "Error",
+          text: response?.data?.message || "Failed to delete selected tests.",
+          icon: "error",
+        });
+      }
+    } catch (error) {
+      console.error("Error deleting selected tests:", error);
+      Swal.fire({
+        title: "Error",
+        text: "Failed to delete selected tests. Please try again.",
+        icon: "error",
+      });
+    } finally {
+      setIsBulkDeleting(false);
+    }
+  };
 
   const testExcelDownload = () => {
     try {
@@ -512,7 +587,31 @@ export default function CreateTest() {
                 </div>
               )}
             </div>
-            <div className="flex md:w-full mt-2 md:mt-0  md:justify-end ">
+            <div className="flex md:w-full mt-2 md:mt-0 md:justify-end items-center gap-3 flex-wrap">
+              {selectedTestIds.length > 0 && (
+                <div className="flex items-center gap-2 bg-red-50 border border-red-200 px-3 py-1.5 rounded-md">
+                  <span className="text-xs font-medium text-red-700">
+                    {selectedTestIds.length} selected
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTestIds([])}
+                    className="text-xs text-gray-600 hover:text-gray-900 underline"
+                  >
+                    Clear
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isBulkDeleting}
+                    onClick={handleBulkDeleteTests}
+                    className="px-3 py-1 rounded bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white text-xs font-semibold transition-colors"
+                  >
+                    {isBulkDeleting
+                      ? "Deleting..."
+                      : `Delete Selected (${selectedTestIds.length})`}
+                  </button>
+                </div>
+              )}
               <Stack spacing={2}>
                 <Pagination count={totalPages} page={active} size="small" onChange={handleChange} />
               </Stack>
@@ -523,6 +622,15 @@ export default function CreateTest() {
               <table className="w-full text-sm text-left rtl:text-right text-black dark:text-black">
                 <thead className="text-sm text-white capitalize bg-[#2f313a] dark:bg-gray-700 dark:text-gray-400">
                   <tr>
+                    <th scope="col" className="px-4 py-3 w-12">
+                      <input
+                        type="checkbox"
+                        aria-label="Select all visible tests"
+                        checked={allVisibleSelected}
+                        onChange={handleToggleSelectAllVisible}
+                        className="w-4 h-4 rounded border-gray-300 cursor-pointer accent-red-600"
+                      />
+                    </th>
                     <th scope="col" className="px-6 py-3">Sr.No</th>
                     <th scope="col" className="px-6 py-3">Test</th>
                     <th scope="col" className="px-6 py-3">Price</th>
@@ -531,11 +639,22 @@ export default function CreateTest() {
                 </thead>
                 <tbody>
                   {filteredTests && filteredTests.length > 0 ? (
-                    filteredTests.slice(startIndex, endIndex).map((test, i) => (
+                    visibleTests.map((test, i) => (
                       <tr
-                        key={i}
-                        className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600"
+                        key={test._id || i}
+                        className={`border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 ${
+                          selectedTestIds.includes(test._id) ? "bg-red-50/40" : "bg-white"
+                        }`}
                       >
+                        <td className="px-4 py-3">
+                          <input
+                            type="checkbox"
+                            aria-label={`Select ${test.test}`}
+                            checked={selectedTestIds.includes(test._id)}
+                            onChange={() => handleToggleTestSelection(test._id)}
+                            className="w-4 h-4 rounded border-gray-300 cursor-pointer accent-red-600"
+                          />
+                        </td>
                         <td className="px-6 py-3">
                           <span className={"font-medium"}>
                             <h1 key={test._id}>{startIndex + i + 1}</h1>
@@ -607,7 +726,7 @@ export default function CreateTest() {
                   ) : (
                     <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                       <td
-                        colSpan="5"
+                        colSpan="6"
                         className="border-t-0  px-6 align-middle text-center border-l-0 border-r-0 text-lg whitespace-nowrap p-4 col-span-4"
                       >
                         {isLoading === true ? (

@@ -6,24 +6,17 @@ import Cookie from "js-cookie";
 import { useRouter } from "next/router";
 import logo from "../pages/public/logo-white.png";
 import logoRed from "../pages/public/logo.png";
-import loginBg from "../pages/public/login-bg.jpg";
 import { successToast, errorToast } from "../components/toast/Toast";
 import Image from "next/image";
-import Aos from "aos";
-import "aos/dist/aos.css";
-import { Spinner } from "@material-tailwind/react";
-
-const containerVariants = {
-  hidden: { opacity: 0, y: -20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  exit: { opacity: 0, transition: { ease: "easeInOut" } },
-};
-
-const buttonVariants = {
-  rest: { scale: 1 },
-  hover: { scale: 1.05 },
-  tap: { scale: 0.95 },
-};
+import {
+  EyeIcon,
+  EyeSlashIcon,
+  LockClosedIcon,
+  UserIcon,
+  ShieldCheckIcon,
+  ChartBarSquareIcon,
+  Squares2X2Icon,
+} from "@heroicons/react/24/outline";
 
 const Admin = () => {
   const initialState = { userName: "", password: "" };
@@ -33,24 +26,24 @@ const Admin = () => {
   const { auth = {} } = state;
   const router = useRouter();
   const [showpassword, setShowpassword] = useState(true);
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleChangeInput = (e) => {
     const { name, value } = e.target;
     setUserData({ ...userData, [name]: value });
   };
+
   const showpasswordicon = () => {
     setShowpassword(!showpassword);
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
     try {
       const res = await postData("auth/login", userData);
-      console.log("res", res);
 
       if (!res || res.err) {
-        console.log("res.errors", res);
         errorToast(res?.err || "Login failed");
         return;
       }
@@ -87,197 +80,203 @@ const Admin = () => {
   };
 
   useEffect(() => {
-    Aos.init();
+    document.title = "Bookmytest | Admin Login";
     if (auth.user) {
       router.push("/dashboard");
     }
-  }, [auth]);
+  }, [auth, router]);
 
   return (
-    <>
-      <div className="flex flex-col md:flex-row">
-        {/* Background Image */}
-        <div className="w-full md:w-1/2 md:h-full  relative overflow-hidden md:block hidden">
-          <Image
-            src={loginBg}
-            alt="Login Background Image"
-            priority
-            className="min-h-screen"
-            style={{
-              width: "100%",
-              margin: "auto",
-              objectFit: "cover",
-              overflow: "hidden",
-              filter: "brightness(0.8)",
-            }}
-          />
-          <div className="bg-[#000] absolute min-h-screen w-full h-full top-0 opacity-60"></div>
-          {/* Logo */}
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#f4f5f9] font-sans">
+      {/* Left Brand Panel */}
+      <div className="hidden lg:flex lg:w-[46%] bg-[#141518] text-white relative overflow-hidden flex-col justify-between p-12">
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-600/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-indigo-600/20 blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 flex items-center justify-between">
           <Image
             src={logo}
-            alt="Your Logo"
-            className="py-5 absolute top-10 left-10"
-            style={{ width: "150px", height: "auto", margin: "auto" }}
+            alt="Book My Test"
+            priority
+            style={{ width: "160px", height: "auto" }}
           />
-          <h1 className="absolute bottom-10 left-10 text-4xl text-white font-bold tracking-wide">
-            Book medical tests online,
-            <br /> prioritize health.
-          </h1>
+          <span className="px-3 py-1 rounded-full bg-[#24262c] border border-[#2f323a] text-[11px] font-medium text-gray-300">
+            Admin Portal
+          </span>
         </div>
 
-        {/* Login Form */}
-        <form
-          className="bg-white rounded-lg px-6 py-12 md:px-32 md:pt-12 w-full md:w-1/2 min-h-screen flex flex-col justify-center"
-          onSubmit={handleSubmit}
+        <div className="relative z-10 max-w-md space-y-6">
+          <h1 className="text-4xl font-semibold leading-tight tracking-tight text-white">
+            Book medical tests online, prioritize health.
+          </h1>
+          <p className="text-sm text-gray-400 leading-relaxed">
+            Manage diagnostic packages, lab profiles, tests, campaign landing
+            pages, and customer orders from one unified workspace.
+          </p>
+
+          <div className="space-y-3 pt-2">
+            <div className="flex items-center gap-3 text-xs text-gray-300">
+              <div className="w-8 h-8 rounded-lg bg-[#24262c] flex items-center justify-center text-blue-400 flex-shrink-0">
+                <Squares2X2Icon className="w-4 h-4" />
+              </div>
+              <span>Catalog &amp; package management in real time</span>
+            </div>
+            <div className="flex items-center gap-3 text-xs text-gray-300">
+              <div className="w-8 h-8 rounded-lg bg-[#24262c] flex items-center justify-center text-emerald-400 flex-shrink-0">
+                <ChartBarSquareIcon className="w-4 h-4" />
+              </div>
+              <span>Landing page builder &amp; order tracking</span>
+            </div>
+            <div className="flex items-center gap-3 text-xs text-gray-300">
+              <div className="w-8 h-8 rounded-lg bg-[#24262c] flex items-center justify-center text-purple-400 flex-shrink-0">
+                <ShieldCheckIcon className="w-4 h-4" />
+              </div>
+              <span>Role-based access &amp; activity audit logs</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative z-10 text-xs text-gray-500">
+          &copy; {new Date().getFullYear()} Book My Test. All rights reserved.
+        </div>
+      </div>
+
+      {/* Right Login Card */}
+      <div className="flex-1 flex flex-col items-center justify-center px-5 py-10 md:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="w-full max-w-md bg-white rounded-2xl border border-[#eaecf0] p-7 sm:p-9 shadow-[0_8px_30px_rgba(16,24,40,0.06)]"
         >
-          {/* Logo */}
-          <Image
-            src={logo}
-            alt="Your Logo"
-            className="py-5 absolute top-10 left-10  md:hidden"
-            style={{ width: "150px", height: "auto", margin: "auto" }}
-          />
-          <Image
-            src={logoRed}
-            alt="Your Logo"
-            className="py-5 absolute top-10 left-[25%]  md:hidden"
-            style={{ width: "150px", height: "auto", margin: "auto" }}
-          />
-          <h2 className="md:text-3xl text-xl font-bold mb-7 tracking-wide">Log In</h2>
-          <div className="mb-6">
-            <label
-              className="block text-gray-700 text-sm font-bold mb-2"
-              htmlFor="username"
-            >
-              Username
-            </label>
-            <input
-              className="appearance-none border rounded-sm w-full py-3 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline text-sm"
-              id="username"
-              name="userName"
-              value={userName}
-              onChange={handleChangeInput}
-              type="text"
-              required
-              placeholder="Enter Username"
+          <div className="flex justify-center mb-6 lg:hidden">
+            <Image
+              src={logoRed}
+              alt="Book My Test"
+              priority
+              style={{ width: "150px", height: "auto" }}
             />
           </div>
-          <div className="mb-6">
-            <label
-              className="block text-gray-700 text-sm font-bold mb-2"
-              htmlFor="password"
-            >
-              Password
-            </label>
-            <div className="relative">
-              <div className="flex items-center justify-center">
+
+          <div className="mb-7">
+            <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-blue-600 mb-1.5">
+              Administrator Access
+            </span>
+            <h2 className="text-2xl font-semibold text-[#111827] tracking-tight">
+              Sign in to your account
+            </h2>
+            <p className="text-xs text-[#6b7280] mt-1">
+              Enter your credentials to continue to the dashboard.
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label
+                className="block text-xs font-medium text-[#374151] mb-1.5"
+                htmlFor="username"
+              >
+                Username
+              </label>
+              <div className="relative flex items-center">
+                <UserIcon className="w-4 h-4 text-[#9ca3af] absolute left-3.5 pointer-events-none" />
                 <input
-                  className="appearance-none border rounded-sm w-full py-3 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline text-sm"
+                  className="w-full bg-[#f9fafb] border border-[#e5e7eb] rounded-xl py-2.5 pl-10 pr-3.5 text-sm text-[#111827] placeholder-[#9ca3af] focus:bg-white focus:outline-none focus:border-[#18181b] focus:ring-2 focus:ring-[#18181b]/10 transition-all"
+                  id="username"
+                  name="userName"
+                  value={userName}
+                  onChange={handleChangeInput}
+                  type="text"
+                  required
+                  placeholder="Enter your username"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label
+                  className="block text-xs font-medium text-[#374151]"
+                  htmlFor="password"
+                >
+                  Password
+                </label>
+                <button
+                  type="button"
+                  onClick={forgotPass}
+                  className="text-xs font-medium text-blue-600 hover:text-blue-700 hover:underline cursor-pointer"
+                >
+                  Forgot password?
+                </button>
+              </div>
+              <div className="relative flex items-center">
+                <LockClosedIcon className="w-4 h-4 text-[#9ca3af] absolute left-3.5 pointer-events-none" />
+                <input
+                  className="w-full bg-[#f9fafb] border border-[#e5e7eb] rounded-xl py-2.5 pl-10 pr-10 text-sm text-[#111827] placeholder-[#9ca3af] focus:bg-white focus:outline-none focus:border-[#18181b] focus:ring-2 focus:ring-[#18181b]/10 transition-all"
                   id="password"
                   type={showpassword ? "password" : "text"}
                   name="password"
                   value={password}
                   onChange={handleChangeInput}
-                  placeholder="Enter Password"
+                  required
+                  placeholder="Enter your password"
                 />
-                <div className="absolute end-3 cursor-pointer">
+                <button
+                  type="button"
+                  onClick={showpasswordicon}
+                  aria-label={showpassword ? "Show password" : "Hide password"}
+                  className="absolute right-3 text-[#6b7280] hover:text-[#111827] cursor-pointer"
+                >
                   {showpassword ? (
-                    <svg
-                      onClick={showpasswordicon}
-                      width="20px"
-                      height="20px"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
-                      <g
-                        id="SVGRepo_tracerCarrier"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      ></g>
-                      <g id="SVGRepo_iconCarrier">
-                        {" "}
-                        <path
-                          d="M15.0007 12C15.0007 13.6569 13.6576 15 12.0007 15C10.3439 15 9.00073 13.6569 9.00073 12C9.00073 10.3431 10.3439 9 12.0007 9C13.6576 9 15.0007 10.3431 15.0007 12Z"
-                          stroke="#454545"
-                          strokeWidth="1.2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        ></path>{" "}
-                        <path
-                          d="M12.0012 5C7.52354 5 3.73326 7.94288 2.45898 12C3.73324 16.0571 7.52354 19 12.0012 19C16.4788 19 20.2691 16.0571 21.5434 12C20.2691 7.94291 16.4788 5 12.0012 5Z"
-                          stroke="#454545"
-                          strokeWidth="1.2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        ></path>{" "}
-                      </g>
-                    </svg>
+                    <EyeIcon className="w-4 h-4" />
                   ) : (
-                    <svg
-                      onClick={showpasswordicon}
-                      width="20px"
-                      height="20px"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
-                      <g
-                        id="SVGRepo_tracerCarrier"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      ></g>
-                      <g id="SVGRepo_iconCarrier">
-                        {" "}
-                        <path
-                          d="M2.99902 3L20.999 21M9.8433 9.91364C9.32066 10.4536 8.99902 11.1892 8.99902 12C8.99902 13.6569 10.3422 15 11.999 15C12.8215 15 13.5667 14.669 14.1086 14.133M6.49902 6.64715C4.59972 7.90034 3.15305 9.78394 2.45703 12C3.73128 16.0571 7.52159 19 11.9992 19C13.9881 19 15.8414 18.4194 17.3988 17.4184M10.999 5.04939C11.328 5.01673 11.6617 5 11.9992 5C16.4769 5 20.2672 7.94291 21.5414 12C21.2607 12.894 20.8577 13.7338 20.3522 14.5"
-                          stroke="#454545"
-                          strokeWidth="1.224"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        ></path>{" "}
-                      </g>
-                    </svg>
+                    <EyeSlashIcon className="w-4 h-4" />
                   )}
-                </div>
+                </button>
               </div>
             </div>
-          </div>
-          <div className="text-right mb-4">
-            <p className="text-sm text-blue-500">
-              <span
-                className="hover:underline cursor-pointer tracking-normal"
-                onClick={() => forgotPass()}
-              >
-                Forget Password ?
-              </span>
-            </p>
-          </div>
-          <div className="flex items-center justify-center">
+
             <motion.button
-              className=" w-1/2 bg-[#2f313a] text-white relative  cursor-pointer  h-8 font-semibold text-sm rounded-sm"
+              whileTap={{ scale: 0.99 }}
+              disabled={isLoading}
+              className="w-full bg-[#18181b] hover:bg-[#27272a] disabled:opacity-60 text-white font-medium text-sm py-3 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
               type="submit"
             >
               {isLoading ? (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Spinner className="w-5 h-5" color="blue" />
-                </div>
+                <>
+                  <svg
+                    className="w-4 h-4 animate-spin text-white"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                    />
+                  </svg>
+                  <span>Signing in...</span>
+                </>
               ) : (
-                " Login"
+                "Sign In"
               )}
             </motion.button>
-          </div>
-          <div className="flex justify-end w-full align-bottom">
-            <p className="text-right text-gray-500 text-sm mt-24">
-              &copy; Book My Test
-            </p>
-          </div>
-        </form>
-      </div>
+          </form>
 
-    </>
+          <p className="text-center text-xs text-[#9ca3af] mt-7 lg:hidden">
+            &copy; {new Date().getFullYear()} Book My Test
+          </p>
+        </motion.div>
+      </div>
+    </div>
   );
 };
 

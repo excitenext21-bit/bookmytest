@@ -1,8 +1,6 @@
 services:
   bookmytest:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/excitenext21-bit/bookmytest:latest
     container_name: bookmytest
     restart: unless-stopped
     ports:
